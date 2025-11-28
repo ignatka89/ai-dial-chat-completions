@@ -18,7 +18,7 @@ By completing this task, you will learn:
 
 ## 📋 Requirements
 
-- Python 3.11+
+- Python 3.10+ (tested with 3.10.12)
 - pip
 - API key for DIAL service
 - Basic understanding of HTTP requests and async/await
@@ -27,17 +27,32 @@ By completing this task, you will learn:
 
 1. **Setup venv: (also can be configured via IDE)**
    ```bash
-   python -m venv .venv
+   python3 -m venv .venv
+   # If venv is incomplete, install pip:
+   curl -sS https://bootstrap.pypa.io/get-pip.py | .venv/bin/python
    ``` 
 2. **Install dependencies:**
    ```bash
-   pip install -r requirements.txt
+   .venv/bin/pip install -r requirements.txt
+   ```
+   
+   **Or use the activation script:**
+   ```bash
+   source activate.sh  # Creates venv and installs dependencies if needed
    ```
 
 3. **Set your API key:**
     - Ensure that you connected to the EPAM VPN
     - Get the DIAL API key here: https://support.epam.com/ess?id=sc_cat_item&table=sc_cat_item&sys_id=910603f1c3789e907509583bb001310c
     - Get available models from: https://ai-proxy.lab.epam.com/openai/models
+    - Set the API key as environment variable:
+      ```bash
+      export DIAL_API_KEY='your-api-key-here'
+      ```
+    - **Optional:** Enable debug mode to see request/response details:
+      ```bash
+      export DIAL_DEBUG=true
+      ```
 
 4. **Project structure:**
    ```
@@ -48,40 +63,52 @@ By completing this task, you will learn:
    │   └── role.py           ✅ Complete
    ├── clients/
    │   ├── base.py           ✅ Complete
-   │   ├── client.py         🚧 TODO: Implement methods
-   │   └── custom_client.py  🚧 TODO: Implement methods
-   ├── app.py                🚧 TODO: Implement main logic
-   └── constants.py          ✅ Update API key
+   │   ├── client.py         ✅ Complete (DialClient with aidial-client)
+   │   └── custom_client.py  ✅ Complete (CustomDialClient with requests/aiohttp)
+   ├── app.py                ✅ Complete (Main chat application)
+   └── constants.py          ✅ Complete (Configuration with DEBUG_MODE support)
    ```
 
 ## 📝 Your Tasks
 
-### If the task in the main branch is hard for you, then switch to the with-detailed-description branch
+### ✅ All Tasks Completed!
 
-### 1. Complete `app.py`
-Implement the `start()` function:
+### 1. ✅ Complete `app.py`
+Implemented the `start()` function:
 
-- Create DIAL client instance (it will use the aidial-client lib)
-- Handle user input and conversation flow
-- Choose between streaming and regular completion
+- ✅ Create DIAL client instance (DialClient and CustomDialClient)
+- ✅ Handle user input and conversation flow
+- ✅ Choose between streaming and regular completion
+- ✅ System prompt handling with feedback
+- ✅ `/clear` command to reset conversation
+- ✅ Error handling and user-friendly messages
 
-### 2. Complete `client.py`
-Implement these methods following the TODO comments:
+### 2. ✅ Complete `client.py`
+Implemented all methods:
 
-- **`get_completion()`** - Synchronous API request
-- **`stream_completion()`** - Asynchronous streaming request
+- ✅ **`get_completion()`** - Synchronous API request using aidial-client
+- ✅ **`stream_completion()`** - Asynchronous streaming request using AsyncDial
+- ✅ Proper error handling and response parsing
 
-### 3. Complete `custom_client.py`
-Implement these methods following the TODO comments:
+### 3. ✅ Complete `custom_client.py`
+Implemented all methods:
 
-- **`get_completion()`** - Synchronous API request
-- **`stream_completion()`** - Asynchronous streaming request
-- **`_get_content_snippet()`** - Parse streaming data chunks
+- ✅ **`get_completion()`** - Synchronous API request using requests library
+- ✅ **`stream_completion()`** - Asynchronous streaming request using aiohttp
+- ✅ **`_get_content_snippet()`** - Parse streaming data chunks (SSE format)
+- ✅ Request/Response debugging output (controlled by DEBUG_MODE)
 
 ### 4. Run application:
 - From IDE runner or terminal:
     ```bash
-    python -m task.app
+    # Using virtual environment Python
+    .venv/bin/python -m task.app
+    
+    # Or with debug mode enabled
+    DIAL_DEBUG=true .venv/bin/python -m task.app
+    
+    # Or use the run script
+    ./run_app.sh
     ```
 
 ## 🔍 API Reference
